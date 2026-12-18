@@ -3,34 +3,352 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نور - NOOR</title>
+  <title>نور — NOOR</title>
   <style>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      text-align: center;
-      padding: 24px;
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --green: #0f5c43;
+      --green-2: #197a5b;
+      --gold: #d99b26;
+      --text: #18221e;
+      --muted: #64746d;
+      --border: #e2e8e4;
     }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    .hero {
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      color: #fff;
+      padding: 20px 18px;
+      border-radius: 0 0 22px 22px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 14px; }
+    main { padding: 14px; max-width: 760px; margin: auto; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 2px 8px; }
+    .sec-head h2 { margin: 0; font-size: 17px; }
+    .sec-head span { font-size: 12px; color: var(--muted); }
     .card {
-      max-width: 420px;
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 92, 67, 0.04);
     }
-    h1 { margin: 0 0 10px; color: #38bdf8; }
-    p { margin: 0; line-height: 1.7; color: #cbd5e1; }
+    .progress-row { display: flex; align-items: center; gap: 14px; }
+    .ring {
+      width: 62px; height: 62px; border-radius: 50%;
+      background: conic-gradient(var(--gold) var(--pct, 0%), #e5e7eb 0);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .ring::before {
+      content: attr(data-label);
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #fff; display: grid; place-items: center;
+      font-weight: 700; font-size: 13px; color: var(--text);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; text-align: right; cursor: pointer;
+    }
+    .tile .icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center; background: #eef6f2; font-size: 18px; margin-bottom: 10px;
+    }
+    .tile .title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .tile .sub { font-size: 12px; color: var(--muted); }
+    .verse-banner {
+      background: #e6f2ec; border: 1px solid #cce3d8; color: var(--green);
+      border-radius: 14px; padding: 14px; text-align: center; font-size: 19px; font-weight: 600;
+    }
+    .verse-banner small { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); font-weight: 400; }
+    select, input, button.btn {
+      width: 100%; border-radius: 12px; border: 1px solid var(--border);
+      padding: 11px 12px; font-size: 15px; background: #fff; color: var(--text);
+    }
+    button.primary {
+      background: var(--green); color: #fff; border: none; font-weight: 700;
+      padding: 14px; border-radius: 14px; font-size: 17px; cursor: pointer;
+    }
+    button.secondary {
+      background: #eef2f0; color: var(--text); border: none; font-weight: 600;
+      padding: 11px; border-radius: 12px; font-size: 14px; margin-top: 8px; cursor: pointer;
+    }
+    .counter-num { font-size: 54px; font-weight: 800; color: var(--green); text-align: center; margin: 12px 0; }
+    .ayah-text { line-height: 2.15; font-size: 20px; }
+    .item-title { margin: 0 0 8px; color: var(--green); font-size: 16px; }
+    .hidden { display: none; }
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; z-index: 20;
+    }
+    nav.bottom button {
+      flex: 1; background: none; border: none; padding: 10px 4px;
+      color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    nav.bottom button.active { color: var(--green); }
+    nav.bottom button span { display: block; font-size: 18px; margin-bottom: 2px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>نور</h1>
-    <p>تطبيق نور الإسلامي جاهز على أندرويد.</p>
+  <div class="hero">
+    <h1>السلام عليكم 🌿</h1>
+    <p>اجعل لسانك رطباً بذكر الله، وخذ من يومك لحظات للطُمأنينة.</p>
   </div>
+
+  <main>
+    <!-- الرئيسية -->
+    <section id="tab-home">
+      <div class="sec-head"><h2>وردك اليوم</h2><span>خطوة صغيرة كل يوم</span></div>
+      <div class="card progress-row">
+        <div class="ring" id="dailyRing" data-label="0%"></div>
+        <div>
+          <div style="font-weight:700;margin-bottom:4px;">تسبيحاتك اليوم</div>
+          <div id="dailySummary" style="font-size:13px;color:var(--muted);">أنجزت 0 تسبيحة اليوم.</div>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>ماذا تريد أن تفعل؟</h2></div>
+      <div class="grid-2">
+        <button class="tile" onclick="openTab('duas')">
+          <div class="icon">🌅</div>
+          <div class="title">أدعية وأذكار</div>
+          <div class="sub">الصباح والمساء ومأثورة</div>
+        </button>
+        <button class="tile" onclick="openTab('tasbih')">
+          <div class="icon">📿</div>
+          <div class="title">السبحة الإلكترونية</div>
+          <div class="sub">سبّح واحفظ تقدمك</div>
+        </button>
+        <button class="tile" onclick="openTab('ziyarat')">
+          <div class="icon">🕌</div>
+          <div class="title">زيارات الأئمة</div>
+          <div class="sub">عاشوراء، وارث، أمين الله</div>
+        </button>
+        <button class="tile" onclick="openTab('quran')">
+          <div class="icon">📖</div>
+          <div class="title">القرآن الكريم</div>
+          <div class="sub">114 سورة كاملة</div>
+        </button>
+      </div>
+
+      <div class="card verse-banner" style="margin-top:12px;">
+        ﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾
+        <small>سورة الرعد، الآية ٢٨</small>
+      </div>
+    </section>
+
+    <!-- القرآن الكامل -->
+    <section id="tab-quran" class="hidden">
+      <div class="card">
+        <h3 class="item-title">القرآن الكريم (114 سورة)</h3>
+        <select id="surahSelect"></select>
+        <input id="surahSearch" placeholder="ابحث باسم السورة أو رقمها..." style="margin-top:8px;" />
+      </div>
+      <div class="card">
+        <div id="quranStatus" style="font-size:13px;color:var(--muted);margin-bottom:8px;"></div>
+        <div id="ayahsBox" class="ayah-text"></div>
+      </div>
+    </section>
+
+    <!-- الأدعية والأذكار -->
+    <section id="tab-duas" class="hidden">
+      <div id="duasList"></div>
+    </section>
+
+    <!-- زيارات الأئمة -->
+    <section id="tab-ziyarat" class="hidden">
+      <div class="card">
+        <h3 class="item-title">اختر الزيارة</h3>
+        <select id="ziyaraSelect"></select>
+      </div>
+      <div class="card">
+        <h3 id="ziyaraTitle" class="item-title"></h3>
+        <div id="ziyaraBody" class="ayah-text"></div>
+      </div>
+    </section>
+
+    <!-- التسبيح -->
+    <section id="tab-tasbih" class="hidden">
+      <div class="card">
+        <h3 class="item-title">السبحة الإلكترونية</h3>
+        <select id="dhikrSelect">
+          <option value="سبحان الله">سبحان الله</option>
+          <option value="الحمد لله">الحمد لله</option>
+          <option value="الله أكبر">الله أكبر</option>
+          <option value="أستغفر الله">أستغفر الله</option>
+          <option value="لا إله إلا الله">لا إله إلا الله</option>
+        </select>
+        <div class="counter-num" id="tasbihCount">0</div>
+        <button class="primary" id="tasbihBtn">سبّح</button>
+        <button class="secondary" id="resetBtn">تصفير العداد</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button class="active" data-tab="home"><span>🏠</span>الرئيسية</button>
+    <button data-tab="quran"><span>📖</span>القرآن</button>
+    <button data-tab="duas"><span>🤲</span>الأدعية</button>
+    <button data-tab="ziyarat"><span>🕌</span>الزيارات</button>
+    <button data-tab="tasbih"><span>📿</span>السبحة</button>
+  </nav>
+
+  <script>
+    const SURAHS_META = [
+      "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+      "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+      "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+      "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+      "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+      "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+      "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+      "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+      "التكوير","الإنفطار","المطففين","الإنشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+      "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+      "المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    const FALLBACK_FATIHA = [
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "الرَّحْمَٰنِ الرَّحِيمِ",
+      "مَالِكِ يَوْمِ الدِّينِ",
+      "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+      "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"
+    ];
+
+    const DUAS = [
+      { title: "دعاء الصباح", text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ." },
+      { title: "دعاء المساء", text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ." },
+      { title: "دعاء كميل (مقتطف)", text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ، وَبِقُوَّتِكَ الَّتِي قَهَرْتَ بِهَا كُلَّ شَيْءٍ، أَنْ تَغْفِرَ لِي الذُّنُوبَ الَّتِي تَهْتِكُ الْعِصَمَ." },
+      { title: "دعاء الفرج", text: "إِلَٰهِي عَظُمَ الْبَلَاءُ، وَبَرِحَ الْخَفَاءُ، وَانْكَشَفَ الْغِطَاءُ، وَضَاقَتِ الْأَرْضُ بِمَا وَسِعَتِ السَّمَاءُ، فَصَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَعَجِّلْ فَرَجَهُمْ." }
+    ];
+
+    const ZIYARAT = [
+      {
+        title: "زيارة عاشوراء (مقتطفات)",
+        body: "السَّلَامُ عَلَيْكَ يَا أَبَا عَبْدِ اللَّهِ، السَّلَامُ عَلَيْكَ يَا ابْنَ رَسُولِ اللَّهِ، السَّلَامُ عَلَيْكَ يَا ابْنَ أَمِيرِ الْمُؤْمِنِينَ وَابْنَ سَيِّدِ الْوَصِيِّينَ. اللَّهُمَّ اجْعَلْنِي فِي مَقَامِي هَذَا مِمَّنْ تَنَالُهُ مِنْكَ صَلَوَاتٌ وَرَحْمَةٌ وَمَغْفِرَةٌ."
+      },
+      {
+        title: "زيارة وارث (مقتطفات)",
+        body: "السَّلَامُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ اللَّهِ، السَّلَامُ عَلَيْكَ يَا وَارِثَ نُوحٍ نَبِيِّ اللَّهِ، السَّلَامُ عَلَيْكَ يَا وَارِثَ إِبْرَاهِيمَ خَلِيلِ اللَّهِ، السَّلَامُ عَلَيْكَ يَا وَارِثَ مُوسَى كَلِيمِ اللَّهِ، السَّلَامُ عَلَيْكَ يَا وَارِثَ عِيسَى رُوحِ اللَّهِ، السَّلَامُ عَلَيْكَ يَا وَارِثَ مُحَمَّدٍ حَبِيبِ اللَّهِ."
+      },
+      {
+        title: "زيارة أمين الله (مقتطفات)",
+        body: "السَّلَامُ عَلَيْكَ يَا أَمِينَ اللَّهِ فِي أَرْضِهِ وَحُجَّتَهُ عَلَى عِبَادِهِ، السَّلَامُ عَلَيْكَ يَا أَمِيرَ الْمُؤْمِنِينَ. أَشْهَدُ أَنَّكَ جَاهَدْتَ فِي اللَّهِ حَقَّ جِهَادِهِ."
+      }
+    ];
+
+    const tabs = ["home", "quran", "duas", "ziyarat", "tasbih"];
+    function openTab(name) {
+      tabs.forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
+      document.querySelectorAll("nav.bottom button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    }
+    document.querySelectorAll("nav.bottom button").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
+
+    const surahSelect = document.getElementById("surahSelect");
+    const surahSearch = document.getElementById("surahSearch");
+    const ayahsBox = document.getElementById("ayahsBox");
+    const quranStatus = document.getElementById("quranStatus");
+
+    function populateSurahs(filter = "") {
+      const q = filter.trim();
+      surahSelect.innerHTML = "";
+      SURAHS_META.forEach((name, i) => {
+        const num = i + 1;
+        if (q && !name.includes(q) && !String(num).includes(q)) return;
+        const opt = document.createElement("option");
+        opt.value = num;
+        opt.textContent = `${num}. ${name}`;
+        surahSelect.appendChild(opt);
+      });
+      if (surahSelect.value) loadSurah(surahSelect.value);
+    }
+
+    async function loadSurah(num) {
+      const cacheKey = "noor_surah_" + num;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        const verses = JSON.parse(cached);
+        ayahsBox.innerHTML = verses.map((v, idx) => `${v} <b>(${idx + 1})</b>`).join(" ");
+        quranStatus.textContent = `سورة ${SURAHS_META[num - 1]} (محفوظة محلياً)`;
+        return;
+      }
+      quranStatus.textContent = "جاري تحميل السورة...";
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+        const data = await res.json();
+        const verses = data.data.ayahs.map(a => a.text);
+        localStorage.setItem(cacheKey, JSON.stringify(verses));
+        ayahsBox.innerHTML = verses.map((v, idx) => `${v} <b>(${idx + 1})</b>`).join(" ");
+        quranStatus.textContent = `سورة ${SURAHS_META[num - 1]}`;
+      } catch {
+        const fallback = Number(num) === 1 ? FALLBACK_FATIHA : ["تعذّر الاتصال بالإنترنت. فعّل الإنترنت لتحميل باقي السور وحفظها تلقائياً."];
+        ayahsBox.innerHTML = fallback.map((v, idx) => `${v} <b>(${idx + 1})</b>`).join(" ");
+        quranStatus.textContent = "وضع عدم الاتصال";
+      }
+    }
+
+    surahSelect.addEventListener("change", () => loadSurah(surahSelect.value));
+    surahSearch.addEventListener("input", () => populateSurahs(surahSearch.value));
+    populateSurahs();
+
+    document.getElementById("duasList").innerHTML = DUAS.map(d =>
+      `<div class="card"><h3 class="item-title">${d.title}</h3><div class="ayah-text">${d.text}</div></div>`
+    ).join("");
+
+    const zSelect = document.getElementById("ziyaraSelect");
+    ZIYARAT.forEach((z, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = z.title;
+      zSelect.appendChild(opt);
+    });
+    function renderZiyara() {
+      const z = ZIYARAT[zSelect.value || 0];
+      document.getElementById("ziyaraTitle").textContent = z.title;
+      document.getElementById("ziyaraBody").textContent = z.body;
+    }
+    zSelect.addEventListener("change", renderZiyara);
+    renderZiyara();
+
+    const todayKey = "noor_daily_" + new Date().toISOString().slice(0, 10);
+    const dhikrSelect = document.getElementById("dhikrSelect");
+    const tasbihCount = document.getElementById("tasbihCount");
+    const keyFor = () => "noor_dhikr_" + dhikrSelect.value;
+
+    function updateDailyUI() {
+      const total = parseInt(localStorage.getItem(todayKey) || "0", 10);
+      const goal = 100;
+      const pct = Math.min(100, Math.round((total / goal) * 100));
+      const ring = document.getElementById("dailyRing");
+      ring.style.setProperty("--pct", pct + "%");
+      ring.setAttribute("data-label", pct + "%");
+      document.getElementById("dailySummary").textContent = `أنجزت ${total} تسبيحة اليوم. تقبّل الله ذكرك.`;
+    }
+    function syncTasbih() {
+      tasbihCount.textContent = localStorage.getItem(keyFor()) || "0";
+      updateDailyUI();
+    }
+    dhikrSelect.addEventListener("change", syncTasbih);
+    document.getElementById("tasbihBtn").addEventListener("click", () => {
+      const next = (parseInt(localStorage.getItem(keyFor()) || "0", 10)) + 1;
+      const dailyNext = (parseInt(localStorage.getItem(todayKey) || "0", 10)) + 1;
+      localStorage.setItem(keyFor(), String(next));
+      localStorage.setItem(todayKey, String(dailyNext));
+      syncTasbih();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.setItem(keyFor(), "0");
+      syncTasbih();
+    });
+    syncTasbih();
+  </script>
 </body>
 </html>
