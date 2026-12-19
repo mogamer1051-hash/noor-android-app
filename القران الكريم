@@ -1,0 +1,1231 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172d">
+<title>نور | المصحف الرمضاني</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --night: #10172d;
+  --night2: #182440;
+  --gold: #d9b76e;
+  --cream: #f8f0dc;
+  --green: #315d50;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--night);
+  color: var(--cream);
+  font-family: 'Cairo', sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  min-height: 310px;
+  padding: 25px 18px 55px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 15%, #34466b 0%, transparent 40%),
+    linear-gradient(150deg,#11172e,#1b2944);
+  border-bottom: 2px solid var(--gold);
+}
+
+header::before,
+header::after {
+  content: "✦";
+  position: absolute;
+  color: var(--gold);
+  opacity: .35;
+  font-size: 45px;
+}
+
+header::before {
+  top: 45px;
+  right: 35px;
+}
+
+header::after {
+  top: 110px;
+  left: 35px;
+}
+
+.moon {
+  font-size: 65px;
+  color: var(--gold);
+  margin: 5px auto 0;
+  text-shadow: 0 0 30px #d9b76e66;
+}
+
+.brand {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.brand-subtitle {
+  font-size: 13px;
+  color: #e6d7b4;
+  margin-top: 5px;
+}
+
+.ramadan {
+  display: inline-block;
+  margin-top: 22px;
+  border: 1px solid #d9b76e88;
+  padding: 8px 23px;
+  border-radius: 30px;
+  color: var(--gold);
+  font-size: 13px;
+  background: #ffffff08;
+}
+
+.lantern {
+  position: absolute;
+  top: 0;
+  font-size: 42px;
+  color: var(--gold);
+  opacity: .8;
+}
+
+.lantern.one { right: 12%; }
+.lantern.two { left: 12%; }
+
+.container {
+  max-width: 760px;
+  margin: auto;
+  padding: 18px;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 4px;
+  padding: 20px 12px;
+  background: linear-gradient(135deg,#263650,#1b2941);
+  border: 1px solid #d9b76e55;
+  border-radius: 18px;
+}
+
+.welcome h2 {
+  color: var(--gold);
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  font-family: 'Amiri', serif;
+  font-size: 21px;
+  line-height: 1.9;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 18px 0 25px;
+}
+
+.stat {
+  text-align: center;
+  background: #1c2941;
+  border: 1px solid #d9b76e44;
+  border-radius: 15px;
+  padding: 14px 5px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.stat span {
+  font-size: 11px;
+  color: #c6c5c0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 15px;
+}
+
+.section-heading h2 {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.section-heading span {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.search {
+  width: 100%;
+  background: #202d47;
+  border: 1px solid #d9b76e66;
+  color: white;
+  padding: 15px;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+.search::placeholder {
+  color: #aaa;
+}
+
+.surah {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: linear-gradient(110deg,#1b2942,#202e49);
+  border: 1px solid #d9b76e33;
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.surah:active {
+  transform: scale(.98);
+}
+
+.surah-number {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  transform: rotate(45deg);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.surah-number span {
+  transform: rotate(-45deg);
+}
+
+.surah-info {
+  flex: 1;
+}
+
+.surah-info h3 {
+  color: var(--cream);
+  font-size: 16px;
+}
+
+.surah-info p {
+  color: #a8b0bd;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.surah-symbol {
+  color: var(--gold);
+  font-size: 24px;
+}
+
+.reader {
+  display: none;
+  margin-top: 20px;
+  padding: 20px 14px;
+  background: #f8f0dc;
+  color: #24352e;
+  border: 5px double #b18c4c;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.reader h2 {
+  color: #80602e;
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  margin: 10px 0 18px;
+}
+
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  color: #315d50;
+  margin-bottom: 20px;
+}
+
+.verses {
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  line-height: 2.4;
+  text-align: justify;
+}
+
+.back {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 25px;
+  background: #315d50;
+  color: white;
+  font-family: inherit;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #b8a77d;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:400px) {
+  .brand { font-size: 30px; }
+  .verses { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="lantern one">🏮</div>
+  <div class="lantern two">🏮</div>
+
+  <div class="moon">☪</div>
+  <div class="brand">نور | NOOR</div>
+  <div class="brand-subtitle">رفيقك في تلاوة القرآن الكريم</div>
+  <div class="ramadan">🌙 أجواء رمضانية إيمانية</div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>أهلاً بك في رحاب القرآن</h2>
+    <p>
+      ﴿ شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ ﴾
+    </p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <strong>114</strong>
+      <span>سورة</span>
+    </div>
+    <div class="stat">
+      <strong>6236</strong>
+      <span>آية</span>
+    </div>
+    <div class="stat">
+      <strong>30</strong>
+      <span>جزءاً</span>
+    </div>
+  </section>
+
+  <div class="section-heading">
+    <h2>📖 فهرس القرآن الكريم</h2>
+    <span>اختر سورة للقراءة</span>
+  </div>
+
+  <input
+    id="search"
+    class="search"
+    type="search"
+    placeholder="🔍 ابحث عن اسم السورة..."
+  >
+
+  <section id="surahList"></section>
+
+  <section class="reader" id="reader">
+    <h2 id="readerTitle"></h2>
+    <div class="bismillah" id="bismillah"></div>
+    <div class="verses" id="verses"></div>
+    <button class="back" onclick="closeReader()">العودة للفهرس</button>
+  </section>
+
+</main>
+
+<footer>
+  ☪ نور | NOOR ☪
+  <br>
+  اللهم اجعل القرآن العظيم ربيع قلوبنا ونور صدورنا
+</footer>
+
+<script>
+const surahs = [
+["الفاتحة",7,"مكية"],
+["البقرة",286,"مدنية"],
+["آل عمران",200,"مدنية"],
+["النساء",176,"مدنية"],
+["المائدة",120,"مدنية"],
+["الأنعام",165,"مكية"],
+["الأعراف",206,"مكية"],
+["الأنفال",75,"مدنية"],
+["التوبة",129,"مدنية"],
+["يونس",109,"مكية"],
+["هود",123,"مكية"],
+["يوسف",111,"مكية"],
+["الرعد",43,"مدنية"],
+["إبراهيم",52,"مكية"],
+["الحجر",99,"مكية"],
+["النحل",128,"مكية"],
+["الإسراء",111,"مكية"],
+["الكهف",110,"مكية"],
+["مريم",98,"مكية"],
+["طه",135,"مكية"],
+["الأنبياء",112,"مكية"],
+["الحج",78,"مدنية"],
+["المؤمنون",118,"مكية"],
+["النور",64,"مدنية"],
+["الفرقان",77,"مكية"],
+["الشعراء",227,"مكية"],
+["النمل",93,"مكية"],
+["القصص",88,"مكية"],
+["العنكبوت",69,"مكية"],
+["الروم",60,"مكية"],
+["لقمان",34,"مكية"],
+["السجدة",30,"مكية"],
+["الأحزاب",73,"مدنية"],
+["سبأ",54,"مكية"],
+["فاطر",45,"مكية"],
+["يس",83,"مكية"],
+["الصافات",182,"مكية"],
+["ص",88,"مكية"],
+["الزمر",75,"مكية"],
+["غافر",85,"مكية"],
+["فصلت",54,"مكية"],
+["الشورى",53,"مكية"],
+["الزخرف",89,"مكية"],
+["الدخان",59,"مكية"],
+["الجاثية",37,"مكية"],
+["الأحقاف",35,"مكية"],
+["محمد",38,"مدنية"],
+["الفتح",29,"مدنية"],
+["الحجرات",18,"مدنية"],
+["ق",45,"مكية"],
+["الذاريات",60,"مكية"],
+["الطور",49,"مكية"],
+["النجم",62,"مكية"],
+["القمر",55,"مكية"],
+["الرحمن",78,"مدنية"],
+["الواقعة",96,"مكية"],
+["الحديد",29,"مدنية"],
+["المجادلة",22,"مدنية"],
+["الحشر",24,"مدنية"],
+["الممتحنة",13,"مدنية"],
+["الصف",14,"مدنية"],
+["الجمعة",11,"مدنية"],
+["المنافقون",11,"مدنية"],
+["التغابن",18,"مدنية"],
+["الطلاق",12,"مدنية"],
+["التحريم",12,"مدنية"],
+["الملك",30,"مكية"],
+["القلم",52,"مكية"],
+["الحاقة",52,"مكية"],
+["المعارج",44,"مكية"],
+["نوح",28,"مكية"],
+["الجن",28,"مكية"],
+["المزمل",20,"مكية"],
+["المدثر",56,"مكية"],
+["القيامة",40,"مكية"],
+["الإنسان",31,"مدنية"],
+["المرسلات",50,"مكية"],
+["النبأ",40,"مكية"],
+["النازعات",46,"مكية"],
+["عبس",42,"مكية"],
+["التكوير",29,"مكية"],
+["الانفطار",19,"مكية"],
+["المطففين",36,"مكية"],
+["الانشقاق",25,"مكية"],
+["البروج",22,"مكية"],
+["الطارق",17,"مكية"],
+["الأعلى",19,"مكية"],
+["الغاشية",26,"مكية"],
+["الفجر",30,"مكية"],
+["البلد",20,"مكية"],
+["الشمس",15,"مكية"],
+["الليل",21,"مكية"],
+["الضحى",11,"مكية"],
+["الشرح",8,"مكية"],
+["التين",8,"مكية"],
+["العلق",19,"مكية"],
+["القدر",5,"مكية"],
+["البينة",8,"مدنية"],
+["الزلزلة",8,"مدنية"],
+["العاديات",11,"مكية"],
+["القارعة",11,"مكية"],
+["التكاثر",8,"مكية"],
+["العصر",3,"مكية"],
+["الهمزة",9,"مكية"],
+["الفيل",5,"مكية"],
+["قريش",4,"مكية"],
+["الماعون",7,"مكية"],
+["الكوثر",3,"مكية"],
+["الكافرون",6,"مكية"],
+["النصر",3,"مدنية"],
+["المسد",5,"مكية"],
+["الإخلاص",4,"مكية"],
+["الفلق",5,"مكية"],
+["الناس",6,"مكية"]
+];
+
+const list = document.getElementById("surahList");
+
+function renderSurahs(items) {
+  list.innerHTML = "";
+
+  items.forEach(surah => {
+    const number = surahs.indexOf(surah) + 1;
+
+    const item = document.createElement("div");
+    item.className = "surah";
+
+    const badge = document.createElement("div");
+    badge.className = "surah-number";
+
+    const badgeText = document.createElement("span");
+    badgeText.textContent = number;
+    badge.appendChild(badgeText);
+
+    const info = document.createElement("div");
+    info.className = "surah-info";
+
+    const name = document.createElement("h3");
+    name.textContent = surah[0];
+
+    const details = document.createElement("p");
+    details.textContent = surah[1] + " آية • " + surah[2];
+
+    info.append(name, details);
+
+    const symbol = document.createElement("div");
+    symbol.className = "surah-symbol";
+    symbol.textContent = "۞";
+
+    item.append(badge, info, symbol);
+    item.onclick = () => openSurah(number);
+
+    list.appendChild(item);
+  });
+}
+
+function openSurah(number) {
+  const surah = surahs[number - 1];
+
+  document.getElementById("reader").style.display = "block";
+  document.getElementById("readerTitle").textContent =
+    "سورة " + surah[0];
+
+  document.getElementById("bismillah").textContent =
+    number === 1 || number === 9
+    ? ""
+    : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+
+  document.getElementById("verses").textContent =
+    "سيتم عرض نص السورة هنا بعد إضافة بيانات القرآن الموثوقة.";
+
+  document.getElementById("reader").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function closeReader() {
+  document.getElementById("reader").style.display = "none";
+}
+
+document.getElementById("search").addEventListener("input", function() {
+  const query = this.value.trim();
+  renderSurahs(surahs.filter(s => s[0].includes(query)));
+});
+
+renderSurahs(surahs);
+</script>
+
+</body>
+</html>
+
+/* =====================================
+   الجزء الثاني: محرك قراءة القرآن
+   ===================================== */
+
+// تخزين بيانات المصحف
+let quranData = {};
+
+// حفظ آخر سورة تمت قراءتها
+function saveLastSurah(number) {
+  localStorage.setItem("noor_last_surah", number);
+}
+
+// استرجاع آخر سورة
+function getLastSurah() {
+  return Number(localStorage.getItem("noor_last_surah") || 1);
+}
+
+// تنسيق رقم الآية
+function formatAyah(number) {
+  return "۞ " + number + " ۞";
+}
+
+// إضافة بيانات سورة إلى المصحف
+function addSurahData(number, verses) {
+  if (!Array.isArray(verses)) {
+    console.error("بيانات الآيات غير صحيحة");
+    return;
+  }
+
+  const expectedCount = surahs[number - 1]?.[1];
+
+  if (!expectedCount || verses.length !== expectedCount) {
+    console.error("عدد الآيات لا يطابق عدد آيات السورة");
+    return;
+  }
+
+  if (!verses.every(v => typeof v === "string" && v.trim())) {
+    console.error("توجد آيات فارغة أو بيانات غير صحيحة");
+    return;
+  }
+
+  quranData[number] = verses;
+}
+
+// عرض آيات السورة
+function displaySurah(number) {
+  const verses = quranData[number];
+
+  if (!verses) {
+    document.getElementById("verses").textContent =
+      "بيانات هذه السورة لم تتم إضافتها بعد.";
+    return;
+  }
+
+  const output = verses.map((verse, index) => {
+    return verse + " " + formatAyah(index + 1);
+  }).join(" ");
+
+  document.getElementById("verses").textContent = output;
+}
+
+// تحديث وظيفة فتح السورة
+function openSurah(number) {
+  const surah = surahs[number - 1];
+
+  document.getElementById("reader").style.display = "block";
+  document.getElementById("readerTitle").textContent =
+    "سورة " + surah[0];
+
+  document.getElementById("bismillah").textContent =
+    number === 1 || number === 9
+    ? ""
+    : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+
+  saveLastSurah(number);
+  displaySurah(number);
+
+  document.getElementById("reader").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// فتح آخر سورة تمت قراءتها
+function continueReading() {
+  openSurah(getLastSurah());
+}
+
+// تكبير وتصغير الخط
+let quranFontSize = 25;
+
+function adjustQuranFont(amount) {
+  quranFontSize = Math.max(
+    18,
+    Math.min(42, quranFontSize + amount)
+  );
+
+  document.getElementById("verses").style.fontSize =
+    quranFontSize + "px";
+}
+
+// عرض رقم السورة والآيات المتوفرة
+function getReadingProgress() {
+  return {
+    totalSurahs: 114,
+    loadedSurahs: Object.keys(quranData).length,
+    lastSurah: getLastSurah()
+  };
+}
+
+// التحقق من اكتمال بيانات المصحف
+function checkQuranCompleteness() {
+  let loadedVerses = 0;
+  let loadedSurahs = 0;
+
+  surahs.forEach((surah, index) => {
+    const verses = quranData[index + 1];
+
+    if (verses && verses.length === surah[1]) {
+      loadedVerses += verses.length;
+      loadedSurahs++;
+    }
+  });
+
+  return {
+    loadedSurahs,
+    loadedVerses,
+    complete: loadedSurahs === 114 && loadedVerses === 6236
+  };
+}
+
+console.log("تم تشغيل محرك نور للقراءة");
+console.log(getReadingProgress());
+
+/* =====================================
+   الجزء الثالث: مميزات نور الرمضانية
+   ===================================== */
+
+// المفضلة
+let favorites = JSON.parse(
+  localStorage.getItem("noor_favorites") || "[]"
+);
+
+function saveFavorites() {
+  localStorage.setItem(
+    "noor_favorites",
+    JSON.stringify(favorites)
+  );
+}
+
+function toggleFavorite(number) {
+  if (favorites.includes(number)) {
+    favorites = favorites.filter(n => n !== number);
+  } else {
+    favorites.push(number);
+  }
+
+  saveFavorites();
+  updateFavoriteButton(number);
+}
+
+function updateFavoriteButton(number) {
+  const button = document.getElementById("favoriteButton");
+
+  if (!button) return;
+
+  button.textContent = favorites.includes(number)
+    ? "⭐ إزالة من المفضلة"
+    : "☆ إضافة للمفضلة";
+}
+
+// إنشاء زر المفضلة
+function createFavoriteButton(number) {
+  let button = document.getElementById("favoriteButton");
+
+  if (!button) {
+    button = document.createElement("button");
+    button.id = "favoriteButton";
+    button.className = "back";
+
+    document.getElementById("reader").appendChild(button);
+  }
+
+  button.onclick = () => toggleFavorite(number);
+  updateFavoriteButton(number);
+}
+
+// عرض السور المفضلة
+function showFavorites() {
+  const favoriteSurahs = surahs.filter((surah, index) =>
+    favorites.includes(index + 1)
+  );
+
+  renderSurahs(favoriteSurahs);
+
+  document.getElementById("reader").style.display = "none";
+
+  document.querySelector(".section-heading").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// مشاركة آيات السورة
+async function shareCurrentSurah(number) {
+  const surah = surahs[number - 1];
+  const verses = quranData[number];
+
+  if (!verses) {
+    alert("لم تتم إضافة نص هذه السورة بعد.");
+    return;
+  }
+
+  const text = "سورة " + surah[0] + "\n\n" +
+    verses.map((verse, index) =>
+      verse + " ﴿" + (index + 1) + "﴾"
+    ).join("\n");
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "سورة " + surah[0],
+        text: text
+      });
+    } catch (error) {
+      console.log("تم إلغاء المشاركة");
+    }
+  } else if (navigator.clipboard) {
+    await navigator.clipboard.writeText(text);
+    alert("تم نسخ النص");
+  } else {
+    alert("المشاركة غير متاحة في هذا المتصفح");
+  }
+}
+
+// تذكر موضع القراءة
+function saveReadingPosition(surahNumber, ayahNumber) {
+  localStorage.setItem("noor_position", JSON.stringify({
+    surah: surahNumber,
+    ayah: ayahNumber
+  }));
+}
+
+function getReadingPosition() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("noor_position") || "null"
+    );
+  } catch {
+    return null;
+  }
+}
+
+// إعدادات الخط
+function setReadingFont(size) {
+  quranFontSize = Math.max(18, Math.min(42, size));
+
+  const verses = document.getElementById("verses");
+  verses.style.fontSize = quranFontSize + "px";
+
+  localStorage.setItem("noor_font_size", quranFontSize);
+}
+
+function loadReadingSettings() {
+  const savedSize = Number(
+    localStorage.getItem("noor_font_size") || 25
+  );
+
+  setReadingFont(savedSize);
+}
+
+// إحصائيات التطبيق
+function getNoorStatistics() {
+  return {
+    favoriteSurahs: favorites.length,
+    lastSurah: getLastSurah(),
+    readingPosition: getReadingPosition(),
+    quran: checkQuranCompleteness()
+  };
+}
+
+// ربط المفضلة بزر القراءة
+const originalOpenSurah = openSurah;
+
+openSurah = function(number) {
+  originalOpenSurah(number);
+  createFavoriteButton(number);
+
+  let shareButton = document.getElementById("shareButton");
+
+  if (!shareButton) {
+    shareButton = document.createElement("button");
+    shareButton.id = "shareButton";
+    shareButton.className = "back";
+    shareButton.textContent = "مشاركة السورة";
+
+    document.getElementById("reader").appendChild(shareButton);
+  }
+
+  shareButton.onclick = () => shareCurrentSurah(number);
+};
+
+// تحميل الإعدادات
+loadReadingSettings();
+
+console.log("اكتملت إضافة مميزات نور الرمضانية");
+console.log(getNoorStatistics());
+
+/* =====================================
+   الجزء الرابع: أدوات نور الإضافية
+   ===================================== */
+
+// الوضع الليلي والنهاري
+function setTheme(theme) {
+  if (theme === "light") {
+    document.body.classList.add("light-mode");
+  } else {
+    document.body.classList.remove("light-mode");
+  }
+
+  localStorage.setItem("noor_theme", theme);
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.contains("light-mode");
+
+  setTheme(isLight ? "dark" : "light");
+}
+
+// استعادة المظهر
+function loadTheme() {
+  const savedTheme = localStorage.getItem("noor_theme") || "dark";
+  setTheme(savedTheme);
+}
+
+// البحث المتقدم عن السورة
+function findSurah(name) {
+  const query = name.trim().toLowerCase();
+
+  return surahs
+    .map((surah, index) => ({
+      number: index + 1,
+      name: surah[0],
+      verses: surah[1],
+      type: surah[2]
+    }))
+    .filter(s => s.name.toLowerCase().includes(query));
+}
+
+// الانتقال إلى سورة برقمها
+function goToSurah(number) {
+  if (!Number.isInteger(number) || number < 1 || number > 114) {
+    alert("رقم السورة غير صحيح");
+    return;
+  }
+
+  openSurah(number);
+}
+
+// عرض رسالة رمضانية يومية
+const ramadanMessages = [
+  "اجعل لك ورداً يومياً من القرآن.",
+  "بالقرآن تطمئن القلوب.",
+  "لا تنسَ الدعاء في يومك.",
+  "اجعل رمضان بداية خير.",
+  "خير الأعمال أدومها وإن قل."
+];
+
+function showDailyMessage() {
+  const day = Math.floor(Date.now() / 86400000);
+  const index = day % ramadanMessages.length;
+
+  return ramadanMessages[index];
+}
+
+// إنشاء بطاقة الرسالة اليومية
+function createDailyCard() {
+  const card = document.createElement("div");
+
+  card.style.cssText = `
+    background:linear-gradient(135deg,#263650,#17243b);
+    border:1px solid #d9b76e;
+    border-radius:16px;
+    padding:18px;
+    margin:20px 0;
+    text-align:center;
+    color:#e9d6a5;
+    line-height:2;
+  `;
+
+  card.innerHTML = `
+    <div style="font-size:23px">🌙</div>
+    <strong>رسالة اليوم</strong>
+    <p id="dailyMessage"></p>
+  `;
+
+  const message = card.querySelector("#dailyMessage");
+  message.textContent = showDailyMessage();
+
+  const stats = document.querySelector(".stats");
+  stats.after(card);
+}
+
+// عداد السور المحفوظة
+function countFavorites() {
+  return favorites.length;
+}
+
+// تنظيف قائمة المفضلة
+function clearFavorites() {
+  if (!confirm("هل تريد حذف جميع السور المفضلة؟")) {
+    return;
+  }
+
+  favorites = [];
+  saveFavorites();
+  alert("تم مسح المفضلة");
+}
+
+// التحقق من بيانات القراءة
+function validateReadingData() {
+  const result = checkQuranCompleteness();
+
+  if (!result.complete) {
+    console.log("المصحف لم تكتمل بياناته بعد.");
+    return false;
+  }
+
+  console.log("اكتملت بيانات السور والآيات.");
+  return true;
+}
+
+// تشغيل ميزات الجزء الرابع
+loadTheme();
+createDailyCard();
+
+console.log("تم تشغيل أدوات نور الإضافية");
+/* الوضع النهاري */
+body.light-mode {
+  background: #f4ecd9;
+  color: #26382e;
+}
+
+body.light-mode header {
+  background: linear-gradient(145deg,#e6d5aa,#f5e9c9);
+}
+
+body.light-mode .brand,
+body.light-mode .moon {
+  color: #795b28;
+}
+
+body.light-mode .welcome,
+body.light-mode .surah,
+body.light-mode .stat,
+body.light-mode .search {
+  background: #fffaf0;
+  color: #26382e;
+  border-color: #c5a45e;
+}
+
+body.light-mode .surah-info h3 {
+  color: #26382e;
+}
+
+body.light-mode .surah-info p {
+  color: #777;
+}
+
+
+/* =====================================
+   الجزء الخامس: تحميل القرآن الكريم
+   من ملف XML محلي
+   ===================================== */
+
+async function loadCompleteQuran() {
+  const versesElement = document.getElementById("verses");
+
+  try {
+    versesElement.textContent = "جاري تحميل المصحف الكريم...";
+
+    const response = await fetch("./quran.xml");
+
+    if (!response.ok) {
+      throw new Error("تعذر العثور على ملف quran.xml");
+    }
+
+    const xmlText = await response.text();
+
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(
+      xmlText,
+      "application/xml"
+    );
+
+    if (xml.querySelector("parsererror")) {
+      throw new Error("ملف القرآن XML غير صالح");
+    }
+
+    const surahElements = xml.querySelectorAll("sura");
+
+    if (surahElements.length !== 114) {
+      throw new Error("عدد السور في الملف ليس 114");
+    }
+
+    let totalVerses = 0;
+
+    surahElements.forEach((surahElement) => {
+      const number = Number(
+        surahElement.getAttribute("index")
+      );
+
+      const ayahElements =
+        surahElement.querySelectorAll("aya");
+
+      const verses = Array.from(ayahElements).map(
+        ayah => ayah.getAttribute("text")
+      );
+
+      addSurahData(number, verses);
+      totalVerses += verses.length;
+    });
+
+    if (totalVerses !== 6236) {
+      throw new Error(
+        "عدد الآيات غير مطابق للعدد المتوقع: " +
+        totalVerses
+      );
+    }
+
+    window.noorQuranReady = true;
+
+    console.log("تم تحميل القرآن الكريم.");
+    console.log("عدد السور: 114");
+    console.log("عدد الآيات: 6236");
+
+    const currentSurah = getLastSurah();
+    displaySurah(currentSurah);
+
+    return true;
+
+  } catch (error) {
+    window.noorQuranReady = false;
+
+    console.error(error);
+
+    versesElement.textContent =
+      "لم يتم تحميل المصحف. تأكد من وجود ملف quran.xml بجانب التطبيق.";
+
+    return false;
+  }
+}
+
+// تحميل القرآن عند فتح التطبيق
+loadCompleteQuran();
+
+<div style="text-align:center;padding:20px;color:#d9b76e;font-size:12px">
+  نص القرآن الكريم:
+  <a href="https://tanzil.net"
+     target="_blank"
+     rel="noopener"
+     style="color:inherit">
+    مشروع Tanzil
+  </a>
+  <br>
+  يُحفظ النص كما هو دون تغيير، وفق شروط المصدر.
+</div>
+
+
+const CACHE_NAME = "noor-ramadan-v1";
+
+const FILES_TO_CACHE = [
+  "./",
+  "./index.html",
+  "./quran.xml"
+];
+
+// تثبيت التطبيق وحفظ ملفاته
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(FILES_TO_CACHE))
+      .then(() => self.skipWaiting())
+  );
+});
+
+// تفعيل النسخة الجديدة وحذف التخزين القديم
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+// تقديم الملفات المحفوظة عند انقطاع الإنترنت
+self.addEventListener("fetch", event => {
+  const request = event.request;
+
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+
+  // لا نتدخل في الطلبات الخارجية مثل الخطوط
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+
+      return fetch(request).then(response => {
+        if (
+          response &&
+          response.status === 200 &&
+          response.type === "basic"
+        ) {
+          const copy = response.clone();
+
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(request, copy);
+          });
+        }
+
+        return response;
+      }).catch(() => {
+        if (request.mode === "navigate") {
+          return caches.match("./index.html");
+        }
+
+        return new Response(
+          "هذا الملف غير متوفر دون إنترنت.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8"
+            }
+          }
+        );
+      });
+    })
+  );
+});
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration =
+        await navigator.serviceWorker.register("./sw.js");
+
+      console.log("تم تسجيل تطبيق نور للعمل دون إنترنت.");
+
+    } catch (error) {
+      console.error("تعذر تشغيل وضع عدم الاتصال:", error);
+    }
+  });
+}
+</script>
+
+
+
